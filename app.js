@@ -3,7 +3,9 @@ const I18N = {
     badge_privacy: "🔒 Privacy-First",
     nav_demo: "ሙከራ",
     nav_faq: "ጥያቄዎች",
+    nav_call: "📞 0979990435",
     nav_cta: "አሁን ያግኙ",
+    sticky_call: "📞 ይደውሉ",
     hero_eyebrow: "የኢትዮጵያ የግል ፋይናንስ አስተዳደር · Smart SMS Tracking",
     hero_title: "ሁሉም የኢትዮጵያ ባንክ ግብይቶችዎ በአንድ ቦታ — ገቢና ወጪዎን በሙሉ ይከታተሉ።",
     hero_subtitle:
@@ -16,6 +18,8 @@ const I18N = {
     price_note: "አንድ ጊዜ ብቻ ይከፍላሉ · ወርሃዊ ክፍያ የለም · ወዲያውኑ ይጀምሩ",
     hero_cta_main: "ሲስተሙን አሁን ያግኙ",
     hero_cta_sub: "አንድ ጊዜ ይከፍላሉ · በ SMS ወዲያው ይደርሳል",
+    hero_cta_call: "📞 ይደውሉ · 0979990435",
+    hero_cta_call_sub: "ጥያቄ ካለዎት በቀጥታ ይደውሉ",
     hero_cta_demo: "የSMS ማንበቢያውን ይሞክሩ ↓",
     stat_banks: "የተደገፉ ባንኮች",
     stat_buyers: "ደንበኞች ገዝተውታል",
@@ -193,7 +197,9 @@ const I18N = {
     badge_privacy: "🔒 Privacy-First",
     nav_demo: "Live Demo",
     nav_faq: "FAQ",
+    nav_call: "📞 0979990435",
     nav_cta: "Get It Now",
+    sticky_call: "📞 Call",
     hero_eyebrow: "Ethiopian Personal Finance · Smart SMS Tracking",
     hero_title: "All Your Ethiopian Bank Transactions in One Place — Track Every In & Out.",
     hero_subtitle:
@@ -206,6 +212,8 @@ const I18N = {
     price_note: "One-time payment · No monthly fees · Instant access",
     hero_cta_main: "Get the System Now",
     hero_cta_sub: "One-time payment · Instant SMS delivery",
+    hero_cta_call: "📞 Call 0979990435",
+    hero_cta_call_sub: "Have a question? Call us directly",
     hero_cta_demo: "Try the SMS Parser ↓",
     stat_banks: "Supported Banks",
     stat_buyers: "People Bought",
@@ -587,6 +595,18 @@ document.addEventListener("DOMContentLoaded", () => {
         currency: "ETB",
         content_name: "BirrFlow Pro",
       });
+    });
+  });
+
+  // Track clicks on call buttons
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Contact");
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "contact_call", { phone: "0979990435" });
+      }
     });
   });
 
