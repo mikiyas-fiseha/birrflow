@@ -227,8 +227,14 @@ body {
 .sticky-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.sticky-actions .btn {
+  flex: 1;
 }
 
 /* Hero */
@@ -1116,8 +1122,7 @@ body {
 .sticky-bar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: center;
 }
 
 .sticky-info strong {
