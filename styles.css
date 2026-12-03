@@ -1239,41 +1239,56 @@ body {
 
 @media (max-width: 640px) {
   body {
-    padding-bottom: 72px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
   .container {
     width: 92%;
   }
   .header-inner {
-    padding: 0.7rem 0;
+    padding: 0.55rem 0;
   }
   .nav-link,
-  .header-actions .open-modal-btn {
+  .header-actions .open-modal-btn,
+  .header-actions .call-btn {
     display: none;
   }
   .hero {
-    padding: 1.75rem 0 2.25rem;
+    padding: 1.15rem 0 1.6rem;
+  }
+  .eyebrow {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.65rem;
   }
   .hero h1 {
-    font-size: 1.65rem;
-    line-height: 1.25;
+    font-size: 1.42rem;
+    line-height: 1.24;
+    margin-bottom: 0.6rem;
   }
   .hero-subtitle {
-    font-size: 0.96rem;
-    margin-bottom: 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    margin-bottom: 0.85rem;
   }
   .hero-pills {
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
   }
   .pill {
-    font-size: 0.78rem;
-    padding: 0.3rem 0.7rem;
+    font-size: 0.74rem;
+    padding: 0.24rem 0.62rem;
+  }
+  .price-offer-box {
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .price-new {
+    font-size: 1.4rem;
   }
   .hero-cta-row {
     flex-direction: column;
-    gap: 0.65rem;
-    margin-bottom: 1.35rem;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
   }
   .hero-cta-row .btn {
     width: 100%;
