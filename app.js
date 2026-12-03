@@ -581,10 +581,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("ledgerSearch").addEventListener("input", renderLedger);
   document.getElementById("ledgerTypeFilter").addEventListener("change", renderLedger);
 
-  document.getElementById("langToggle").addEventListener("click", () => {
-    setLanguage(currentLang === "am" ? "en" : "am");
-  });
-
   // Track clicks on all checkout CTA links
   document.querySelectorAll('a[href*="ye-buna.com/pay/birrflowpro"]').forEach((link) => {
     link.addEventListener("click", () => {
