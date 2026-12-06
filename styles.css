@@ -1457,3 +1457,33 @@ body {
     font-size: 0.72rem;
   }
 }
+
+/* Payment Card Offer Details */
+.offer-title {
+  margin: 0.45rem 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.offer-features {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: left;
+}
+
+.offer-features-center {
+  max-width: 460px;
+  margin: 0.9rem auto;
+}
+
+.payment-methods-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
