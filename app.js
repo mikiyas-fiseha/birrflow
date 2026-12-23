@@ -157,7 +157,7 @@ const I18N = {
     priv_c2: "✓ የተደራጀ መረጃ በሙሉ በእርስዎ ቁጥጥር ስር",
     priv_c3: "✓ የባንክ አፖችን የሚያግዝ እንጂ የማይተካ",
     rev_tag: "የደንበኞች አስተያየት",
-    rev_title: "★ 4.8 / 5 · 1,253+ ሰዎች BirrFlowን ገዝተው ይጠቀሙበታል",
+    rev_title: "የተጠቃሚዎች ተሞክሮ",
     rev_sub: "ከአዲስ አበባ እስከ ሐዋሳ ያሉ ተጠቃሚዎች ስለ BirrFlow የተናገሩት እውነተኛ አስተያየቶች።",
     rev_1_text: "«በየቀኑ ከቴሌብርና ከንግድ ባንክ የሚገባውን ክፍያ በእጅ እመዘግብ ነበር። አሁን BirrFlow ራሱ ስለሚያደራጀው ማታ ማታ ሂሳብ መዝጋት 5 ደቂቃ ብቻ ነው የሚወስድብኝ።»",
     rev_1_role: "የሱቅ ባለቤት · አዲስ አበባ",
@@ -350,7 +350,7 @@ const I18N = {
     priv_c2: "✓ Full user control over personal records",
     priv_c3: "✓ Complements your existing banking apps",
     rev_tag: "Customer Reviews",
-    rev_title: "★ 4.8 / 5 · 1,253+ People Already Bought & Use BirrFlow",
+    rev_title: "User Experiences",
     rev_sub: "Real feedback from business owners, freelancers, and employees across Ethiopia.",
     rev_1_text: "\"I used to write down Telebirr and CBE customer payments by hand every day. Now BirrFlow logs everything automatically—closing my daily books takes 5 minutes.\"",
     rev_1_role: "Shop Owner · Addis Ababa",
@@ -581,16 +581,44 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("ledgerSearch").addEventListener("input", renderLedger);
   document.getElementById("ledgerTypeFilter").addEventListener("change", renderLedger);
 
-  // Track clicks on all checkout CTA links
+  // Track clicks on all checkout CTA links (GA4 begin_checkout + Meta InitiateCheckout)
   document.querySelectorAll('a[href*="ye-buna.com/pay/birrflowpro"]').forEach((link) => {
     link.addEventListener("click", () => {
-      trackMetaEvent("InitiateCheckout", {
-        value: 2850,
-        currency: "ETB",
-        content_name: "BirrFlow Pro",
-      });
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "InitiateCheckout", {
+          value: 2850,
+          currency: "ETB",
+          content_name: "BirrFlow Pro",
+        });
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "begin_checkout", {
+          currency: "ETB",
+          value: 2850,
+          items: [{ item_id: "birrflow_pro", item_name: "BirrFlow Pro Lifetime", price: 2850, quantity: 1 }],
+        });
+      }
     });
   });
+
+  // Track confirmed purchase if redirected back with success query params (deduplicated)
+  const urlParams = new URLSearchParams(window.location.search);
+  const payStatus = (urlParams.get("status") || urlParams.get("payment") || "").toLowerCase();
+  const txRef = urlParams.get("tx_ref") || urlParams.get("trx_ref") || "";
+  if ((payStatus === "success" || payStatus === "completed") && !sessionStorage.getItem("bf_purchase_tracked")) {
+    sessionStorage.setItem("bf_purchase_tracked", "1");
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "purchase", {
+        transaction_id: txRef || `bf_${Date.now()}`,
+        value: 2850,
+        currency: "ETB",
+        items: [{ item_id: "birrflow_pro", item_name: "BirrFlow Pro Lifetime", price: 2850, quantity: 1 }],
+      });
+    }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Purchase", { value: 2850, currency: "ETB", content_name: "BirrFlow Pro" });
+    }
+  }
 
   // Track clicks on call buttons
   document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
@@ -604,13 +632,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero screenshot switcher
+  // Hero video & screenshot switcher
   const heroImg = document.getElementById("heroScreenImg");
+  const heroVideo = document.getElementById("heroDemoVideo");
   document.querySelectorAll(".screen-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".screen-tab").forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
-      heroImg.src = tab.getAttribute("data-screen");
+      const videoSrc = tab.getAttribute("data-video");
+      if (videoSrc && heroVideo) {
+        heroImg.hidden = true;
+        heroVideo.hidden = false;
+      } else {
+        if (heroVideo) {
+          heroVideo.pause();
+          heroVideo.hidden = true;
+        }
+        heroImg.src = tab.getAttribute("data-screen");
+        heroImg.hidden = false;
+      }
     });
   });
 
