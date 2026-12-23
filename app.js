@@ -654,28 +654,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero video & screenshot switcher
-  const heroImg = document.getElementById("heroScreenImg");
-  const heroVideo = document.getElementById("heroDemoVideo");
-  document.querySelectorAll(".screen-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".screen-tab").forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      const videoSrc = tab.getAttribute("data-video");
-      if (videoSrc && heroVideo) {
-        heroImg.hidden = true;
-        heroVideo.hidden = false;
-      } else {
-        if (heroVideo) {
-          heroVideo.pause();
-          heroVideo.hidden = true;
-        }
-        heroImg.src = tab.getAttribute("data-screen");
-        heroImg.hidden = false;
-      }
-    });
-  });
-
   // Screenshot lightbox
   const lightbox = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
