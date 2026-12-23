@@ -581,20 +581,42 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("ledgerSearch").addEventListener("input", renderLedger);
   document.getElementById("ledgerTypeFilter").addEventListener("change", renderLedger);
 
+  // Fire product view once on landing page load (GA4 view_item + Meta ViewContent)
+  if (!sessionStorage.getItem("bf_view_item_tracked")) {
+    sessionStorage.setItem("bf_view_item_tracked", "1");
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "view_item", {
+        currency: "ETB",
+        value: 2850,
+        items: [{ item_id: "birrflow_pro", item_name: "BirrFlow Pro Lifetime", price: 2850, quantity: 1 }],
+      });
+    }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "ViewContent", {
+        content_name: "BirrFlow Pro",
+        value: 2850,
+        currency: "ETB",
+      });
+    }
+  }
+
   // Track clicks on all checkout CTA links (GA4 begin_checkout + Meta InitiateCheckout)
   document.querySelectorAll('a[href*="ye-buna.com/pay/birrflowpro"]').forEach((link) => {
     link.addEventListener("click", () => {
+      const ctaLoc = link.getAttribute("data-cta-loc") || "unknown";
       if (typeof window.fbq === "function") {
         window.fbq("track", "InitiateCheckout", {
           value: 2850,
           currency: "ETB",
           content_name: "BirrFlow Pro",
+          cta_location: ctaLoc,
         });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "begin_checkout", {
           currency: "ETB",
           value: 2850,
+          cta_location: ctaLoc,
           items: [{ item_id: "birrflow_pro", item_name: "BirrFlow Pro Lifetime", price: 2850, quantity: 1 }],
         });
       }

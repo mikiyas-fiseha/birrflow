@@ -178,11 +178,11 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: #fff;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.26);
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.34);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
 }
 
 .btn-outline {
@@ -198,13 +198,13 @@ body {
 }
 
 .btn-accent {
-  background: var(--surface);
-  color: var(--primary-dark);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  background: #ffffff;
+  color: #052e1e;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
 }
 
 .btn-accent:hover {
-  background: var(--primary-soft);
+  background: #ecfdf5;
 }
 
 .btn-outline-light {
@@ -290,10 +290,21 @@ body {
 .price-offer-box {
   background: var(--surface);
   border: 1px solid var(--primary-border);
-  border-radius: 16px;
-  padding: 0.9rem 1.15rem;
-  margin-bottom: 1.35rem;
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
   box-shadow: var(--shadow-sm);
+}
+
+.price-once-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.price-offer-box .hero-cta-row {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .discount-tag {
@@ -398,38 +409,40 @@ body {
   border-radius: 32px;
   padding: 0.85rem;
   box-shadow:
-    0 24px 55px rgba(37, 99, 235, 0.16),
-    0 4px 12px rgba(15, 23, 42, 0.05);
+    0 24px 55px rgba(16, 185, 129, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .hero-screen-tabs {
   display: flex;
-  gap: 0.3rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   margin-bottom: 0.7rem;
   background: var(--surface-alt);
   border: 1px solid var(--border);
   padding: 0.25rem;
-  border-radius: 999px;
+  border-radius: 16px;
 }
 
 .screen-tab {
-  flex: 1;
+  flex: 1 1 auto;
   border: none;
   background: transparent;
   color: var(--ink-muted);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.38rem 0.5rem;
+  padding: 0.36rem 0.5rem;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
 .screen-tab.active {
   background: var(--primary);
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+  color: #052e1e;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
 }
 
 .phone-screen-viewport {
@@ -1099,9 +1112,14 @@ body {
   margin: 0 0 0.6rem;
 }
 
-.final-cta-box p {
+.final-cta-box p,
+.final-cta-box .payment-methods-note {
   margin: 0 0 1rem;
-  color: #dbeafe;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.final-cta-box .offer-features {
+  color: #ffffff;
 }
 
 .final-discount-pill {
@@ -1325,20 +1343,20 @@ body {
   }
 
   .hero h1 {
-    font-size: 1.42rem;
+    font-size: 1.32rem;
     line-height: 1.24;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
   }
 
   .hero-subtitle {
-    font-size: 0.9rem;
-    line-height: 1.48;
-    margin-bottom: 0.85rem;
+    font-size: 0.86rem;
+    line-height: 1.44;
+    margin-bottom: 0.75rem;
   }
 
   .hero-pills {
     gap: 0.35rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.75rem;
   }
 
   .pill {
@@ -1347,12 +1365,32 @@ body {
   }
 
   .price-offer-box {
-    padding: 0.7rem 0.9rem;
-    margin-bottom: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .price-offer-box .hero-cta-row {
+    margin-top: 0.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .offer-features {
+    font-size: 0.8rem;
+    gap: 0.26rem;
   }
 
   .price-new {
-    font-size: 1.4rem;
+    font-size: 1.38rem;
+  }
+
+  .price-once-pill {
+    font-size: 0.76rem;
+  }
+
+  .header-actions .btn-sm {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .hero-cta-row {
@@ -1469,10 +1507,10 @@ body {
 .offer-features {
   list-style: none;
   padding: 0;
-  margin: 0.75rem 0;
+  margin: 0.65rem 0 0;
   display: grid;
-  gap: 0.4rem;
-  font-size: 0.9rem;
+  gap: 0.34rem;
+  font-size: 0.85rem;
   color: var(--ink);
   text-align: left;
 }
